@@ -21,10 +21,12 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarHeader>
         <TeamSwitcher teams={sidebarData.teams} />
       </SidebarHeader>
+
       <SidebarContent>
         <NavMain items={sidebarData.navMain} />
         <NavProjects projects={sidebarData.projects} />
       </SidebarContent>
+
       <SidebarFooter>
         <NavUser user={sidebarData.user} />
       </SidebarFooter>

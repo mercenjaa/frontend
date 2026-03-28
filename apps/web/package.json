@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@tanstack/react-table": "^8.21.3",
     "@workspace/ui": "workspace:*",
     "handlebars": "^4.7.9",
     "lucide-react": "^1.7.0",

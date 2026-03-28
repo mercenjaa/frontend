@@ -1,5 +1,5 @@
 import { Button } from "@workspace/ui/components/button"
-import SidebarWrapper from "../Sidebar"
+import SidebarWrapper from "../../Sidebar"
 
 export default function Page() {
   return (

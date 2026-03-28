@@ -2,13 +2,11 @@ import {
   GalleryVerticalEndIcon,
   AudioLinesIcon,
   TerminalIcon,
-  TerminalSquareIcon,
   BotIcon,
   SettingsIcon,
   Settings2Icon,
   FrameIcon,
-  PieChartIcon,
-  MapIcon,
+  LayoutDashboard,
 } from "lucide-react"
 import { CONSTANTS } from "@/lib/constants"
 
@@ -39,7 +37,7 @@ export const sidebarData = {
     {
       title: "Overview",
       url: "#",
-      icon: <TerminalSquareIcon />,
+      icon: <LayoutDashboard />,
       isActive: true,
       items: [
         {
@@ -55,15 +53,15 @@ export const sidebarData = {
       items: [
         {
           title: "Email",
-          url: "#",
+          url: "/templates/email",
         },
         {
           title: "WhatsApp",
-          url: "#",
+          url: "/templates/whatsapp",
         },
         {
           title: "SMS",
-          url: "#",
+          url: "/templates/sms",
         },
       ],
     },
@@ -107,16 +105,6 @@ export const sidebarData = {
       name: "Design Engineering",
       url: "#",
       icon: <FrameIcon />,
-    },
-    {
-      name: "Sales & Marketing",
-      url: "#",
-      icon: <PieChartIcon />,
-    },
-    {
-      name: "Travel",
-      url: "#",
-      icon: <MapIcon />,
     },
   ],
 }
