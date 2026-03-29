@@ -72,15 +72,11 @@ export const sidebarData = {
       items: [
         {
           title: "Tokens",
-          url: "#",
+          url: "/security/tokens",
         },
         {
           title: "MFA",
-          url: "#",
-        },
-        {
-          title: "Members",
-          url: "#",
+          url: "/security/mfa",
         },
       ],
     },
@@ -90,12 +86,16 @@ export const sidebarData = {
       icon: <Settings2Icon />,
       items: [
         {
+          title: "Activities",
+          url: "/settings/activities",
+        },
+        {
           title: "Team",
-          url: "#",
+          url: "/settings/team",
         },
         {
           title: "Billing",
-          url: "#",
+          url: "/settings/billing",
         },
       ],
     },

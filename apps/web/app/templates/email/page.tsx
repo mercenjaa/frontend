@@ -1,21 +1,54 @@
 import { Button } from "@workspace/ui/components/button"
 import SidebarWrapper from "../../Sidebar"
+import { columns, Payment } from "./columns"
+import { DataTable } from "./data-table"
 
-export default function Page() {
+async function getData(): Promise<Payment[]> {
+  // Fetch data from your API here.
+  return [
+    {
+      id: "728ed52f",
+      amount: 100,
+      status: "pending",
+      email: "m@example.com",
+    },
+    {
+      id: "728ed52f",
+      amount: 100,
+      status: "pending",
+      email: "m@example.com",
+    },
+    {
+      id: "728ed52f",
+      amount: 100,
+      status: "pending",
+      email: "m@example.com",
+    },
+    {
+      id: "728ed52f",
+      amount: 100,
+      status: "pending",
+      email: "m@example.com",
+    },
+  ]
+}
+
+export default async function Page() {
+  const data = await getData()
+
   return (
-    <SidebarWrapper>
-      <div className="flex min-h-svh p-6">
-        <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-          <div>
-            <h1 className="font-medium">Project ready!</h1>
-            <p>You may now add components and start building.</p>
-            <p>We&apos;ve already added the button component for you.</p>
-            <Button className="mt-2">Button</Button>
-          </div>
-          <div className="font-mono text-xs text-muted-foreground">
-            (Press <kbd>d</kbd> to toggle dark mode)
-          </div>
+    <SidebarWrapper
+      breadcrumbs={[
+        { title: "Templates", url: "#" },
+        { title: "Email", url: "/templates/email" },
+      ]}
+    >
+      <div className="container mx-auto px-20 py-10">
+        <div className="mb-4 flex items-center justify-between">
+          <div />
+          <Button>Add Template</Button>
         </div>
+        <DataTable columns={columns} data={data} />
       </div>
     </SidebarWrapper>
   )

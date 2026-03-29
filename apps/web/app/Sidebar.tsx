@@ -13,9 +13,12 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@workspace/ui/components/sidebar"
-import { ReactNode } from "react"
+import { Fragment, ReactNode } from "react"
 
-export default function SidebarWrapper(props: { children: ReactNode }) {
+export default function SidebarWrapper(props: {
+  children: ReactNode
+  breadcrumbs: { title: string; url: string }[]
+}) {
   return (
     <SidebarProvider>
       <AppSidebar />
@@ -29,15 +32,29 @@ export default function SidebarWrapper(props: { children: ReactNode }) {
             />
             <Breadcrumb>
               <BreadcrumbList>
-                <BreadcrumbItem className="hidden md:block">
-                  <BreadcrumbLink href="#">
-                    Build Your Application
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator className="hidden md:block" />
-                <BreadcrumbItem>
-                  <BreadcrumbPage>Data Fetching</BreadcrumbPage>
-                </BreadcrumbItem>
+                {props.breadcrumbs.map((crumbs, i) => {
+                  if (props.breadcrumbs.length - 1 === i) {
+                    return (
+                      <Fragment>
+                        <BreadcrumbItem>
+                          <BreadcrumbPage>{crumbs.title}</BreadcrumbPage>
+                        </BreadcrumbItem>
+                      </Fragment>
+                    )
+                  }
+                  return (
+                    <Fragment key={i}>
+                      <BreadcrumbItem className="hidden md:block">
+                        <BreadcrumbLink href={crumbs.url}>
+                          {crumbs.title}
+                        </BreadcrumbLink>
+                      </BreadcrumbItem>
+                      {props.breadcrumbs.length - 1 !== i && (
+                        <BreadcrumbSeparator className="hidden md:block" />
+                      )}
+                    </Fragment>
+                  )
+                })}
               </BreadcrumbList>
             </Breadcrumb>
           </div>
