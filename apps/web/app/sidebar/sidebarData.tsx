@@ -44,6 +44,18 @@ export const sidebarData = {
           title: "Dashboard",
           url: "#",
         },
+        {
+          title: "Activities",
+          url: "/settings/activities",
+        },
+        {
+          title: "Team",
+          url: "/settings/team",
+        },
+        {
+          title: "Billing",
+          url: "/settings/billing",
+        },
       ],
     },
     {
@@ -77,25 +89,6 @@ export const sidebarData = {
         {
           title: "MFA",
           url: "/security/mfa",
-        },
-      ],
-    },
-    {
-      title: "Settings",
-      url: "#",
-      icon: <Settings2Icon />,
-      items: [
-        {
-          title: "Activities",
-          url: "/settings/activities",
-        },
-        {
-          title: "Team",
-          url: "/settings/team",
-        },
-        {
-          title: "Billing",
-          url: "/settings/billing",
         },
       ],
     },

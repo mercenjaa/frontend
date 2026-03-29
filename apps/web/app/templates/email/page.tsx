@@ -1,7 +1,9 @@
 import { Button } from "@workspace/ui/components/button"
 import SidebarWrapper from "../../Sidebar"
 import { columns, Payment } from "./columns"
-import { DataTable } from "./data-table"
+import { DataTable } from "../../../components/data-table"
+import { DrawerWithSides } from "./Drawer"
+import { AddEmailTemplateModal } from "./AddModal"
 
 async function getData(): Promise<Payment[]> {
   // Fetch data from your API here.
@@ -46,7 +48,15 @@ export default async function Page() {
       <div className="container mx-auto px-20 py-10">
         <div className="mb-4 flex items-center justify-between">
           <div />
-          <Button>Add Template</Button>
+          <DrawerWithSides
+            side="bottom"
+            btnTitle="Add Template"
+            className="h-fit"
+          >
+            <div className="no-scrollbar overflow-y-auto px-4">
+              <AddEmailTemplateModal />
+            </div>
+          </DrawerWithSides>
         </div>
         <DataTable columns={columns} data={data} />
       </div>

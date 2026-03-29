@@ -35,7 +35,7 @@ export default function SidebarWrapper(props: {
                 {props.breadcrumbs.map((crumbs, i) => {
                   if (props.breadcrumbs.length - 1 === i) {
                     return (
-                      <Fragment>
+                      <Fragment key={i}>
                         <BreadcrumbItem>
                           <BreadcrumbPage>{crumbs.title}</BreadcrumbPage>
                         </BreadcrumbItem>
